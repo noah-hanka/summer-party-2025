@@ -1,12 +1,11 @@
 import { PARTY_DATES } from '../config';
 
 const FORECASTS = [
-  { icon: '☀️', temp: '91°F', text: '100% chance of degeneracy' },
+  { icon: '☀️', temp: '91°F', text: 'Baby oil recommended' },
   { icon: '🍺', temp: '88°F', text: 'Scattered beers, heavy pouring' },
-  { icon: '🌊', temp: '94°F', text: 'High tide, higher vibes' },
-  { icon: '🔥', temp: '97°F', text: 'Feels like the grill, personally' },
-  { icon: '🕶️', temp: '89°F', text: 'Sunny with a chance of regret' },
-  { icon: '🌴', temp: '92°F', text: 'Palm tree adjacent, 0% productivity' },
+  { icon: '🌊', temp: '94°F', text: "Kyler's pants will be coming off" },
+  { icon: '🔥', temp: '97°F', text: 'It may be hot but my nipples stay perky' },
+  { icon: '🌴', temp: '92°F', text: 'Sunny with a high chance of pool noodle foreplay' },
 ];
 
 export default function WeatherWidget() {
@@ -21,7 +20,7 @@ export default function WeatherWidget() {
       }}
     >
       <h3 style={{ margin: '0 0 14px', fontWeight: 700, fontSize: '0.95rem', color: 'var(--navy)' }}>
-        Definitely Real Forecast 🌦️
+        Weather Forecast 🌦️
       </h3>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         {PARTY_DATES.map((date) => {

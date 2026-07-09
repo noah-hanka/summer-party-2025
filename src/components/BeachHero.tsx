@@ -116,7 +116,6 @@ export default function BeachHero({ onEnter }: BeachHeroProps) {
 
       <div className="beach-hero-content">
         <div className="fade-in beach-hero-title">
-          <div style={{ fontSize: 'clamp(2rem, 8vw, 5rem)', marginBottom: 8 }}>🌊</div>
           <h1
             style={{
               margin: 0,
@@ -173,7 +172,7 @@ export default function BeachHero({ onEnter }: BeachHeroProps) {
               (e.target as HTMLButtonElement).style.boxShadow = '0 4px 24px rgba(255,107,107,0.5)';
             }}
           >
-            Let's go! 🏖️
+            Touch Me 🏖️
           </button>
         )}
       </div>

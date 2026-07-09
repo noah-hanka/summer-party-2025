@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react';
 import BeachHero from './components/BeachHero';
+import Confetti from './components/Confetti';
+import HypeMeter from './components/HypeMeter';
 import NamePicker from './components/NamePicker';
 import PartyOverview from './components/PartyOverview';
-import RsvpForm from './components/RsvpForm';
-import Confetti from './components/Confetti';
-import SoundToggle from './components/SoundToggle';
-import WeatherWidget from './components/WeatherWidget';
-import HypeMeter from './components/HypeMeter';
 import RoastCountdown from './components/RoastCountdown';
+import RsvpForm from './components/RsvpForm';
+import SoundToggle from './components/SoundToggle';
 import StickyBoard from './components/StickyBoard';
+import WeatherWidget from './components/WeatherWidget';
 import type { Response } from './lib/supabase';
 import { supabase } from './lib/supabase';
 
@@ -136,7 +136,7 @@ export default function App() {
               <div style={{ fontWeight: 600, fontSize: '0.95rem', color: 'var(--navy)', lineHeight: 1.6 }}>
                 Swimming 🏊 · Burgers &amp; dogs 🍔 · Drinking 🍻 · Degeneracy 😈 · and more
                 <br />
-                <span style={{ fontWeight: 700 }}>BYOB</span>
+                <span style={{ fontWeight: 700 }}>BYOB - But there will be a cocktail</span>
               </div>
             </div>
           </div>
@@ -211,11 +211,15 @@ export default function App() {
           </div>
         )}
 
-        {/* Pin board */}
-        <StickyBoard name={selectedName} />
+        {existing && (
+          <>
+            {/* Pin board */}
+            <StickyBoard name={selectedName} />
 
-        {/* Party overview */}
-        <PartyOverview />
+            {/* Party overview */}
+            <PartyOverview />
+          </>
+        )}
       </div>
 
       {/* Footer */}
