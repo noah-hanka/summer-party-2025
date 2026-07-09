@@ -18,9 +18,7 @@ export const GUESTS = [
   'Jack Jones',
   'Kyler Monet Brooks',
   'Phillip Stebbins',
-  'Piotr Olak',
   'John Huang',
   'Coby Cassells',
   'Cirius Jazz Boykin',
-  'Jack Jones',
 ];
