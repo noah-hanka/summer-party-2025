@@ -118,6 +118,7 @@ export default function PartyOverview() {
               date,
               yes:   responses.filter((r) => r.dates?.[date] === 'yes').length,
               maybe: responses.filter((r) => r.dates?.[date] === 'maybe').length,
+              no:    responses.filter((r) => r.dates?.[date] === 'no').length,
               answered,
             };
           });
@@ -125,9 +126,10 @@ export default function PartyOverview() {
 
           return (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-              {counts.map(({ date, yes, maybe, answered }) => {
+              {counts.map(({ date, yes, maybe, no, answered }) => {
                 const yesPct   = answered > 0 ? (yes   / answered) * 100 : 0;
                 const maybePct = answered > 0 ? (maybe / answered) * 100 : 0;
+                const noPct    = answered > 0 ? (no    / answered) * 100 : 0;
                 const isTop    = yes === maxYes && yes > 0;
                 return (
                   <div key={date}>
@@ -141,7 +143,7 @@ export default function PartyOverview() {
                         )}
                       </span>
                       <span style={{ fontSize: '0.8rem', color: '#6b7280', fontWeight: 600 }}>
-                        {yes} yes · {maybe} maybe
+                        {yes} yes · {maybe} maybe · {no} no
                       </span>
                     </div>
                     {/* stacked bar */}
@@ -178,6 +180,22 @@ export default function PartyOverview() {
                           </span>
                         )}
                       </div>
+                      <div
+                        style={{
+                          width: `${noPct}%`,
+                          background: '#d94f4f',
+                          transition: 'width 0.6s cubic-bezier(0.16,1,0.3,1)',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                        }}
+                      >
+                        {noPct > 12 && (
+                          <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#fff' }}>
+                            {Math.round(noPct)}%
+                          </span>
+                        )}
+                      </div>
                     </div>
                   </div>
                 );
@@ -185,7 +203,7 @@ export default function PartyOverview() {
               }
               {/* Legend */}
               <div style={{ display: 'flex', gap: 16, marginTop: 2 }}>
-                {[{ color: '#2d9e6b', label: 'Yes' }, { color: '#e0960a', label: 'Maybe' }].map(({ color, label }) => (
+                {[{ color: '#2d9e6b', label: 'Yes' }, { color: '#e0960a', label: 'Maybe' }, { color: '#d94f4f', label: 'No' }].map(({ color, label }) => (
                   <div key={label} style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                     <div style={{ width: 12, height: 12, borderRadius: 3, background: color }} />
                     <span style={{ fontSize: '0.8rem', color: '#6b7280', fontWeight: 600 }}>{label}</span>

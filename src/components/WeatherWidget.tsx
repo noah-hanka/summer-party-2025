@@ -9,12 +9,6 @@ const FORECASTS = [
   { icon: '🌴', temp: '92°F', text: 'Palm tree adjacent, 0% productivity' },
 ];
 
-function hashIndex(str: string, mod: number): number {
-  let h = 0;
-  for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0;
-  return h % mod;
-}
-
 export default function WeatherWidget() {
   return (
     <div
@@ -31,7 +25,7 @@ export default function WeatherWidget() {
       </h3>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         {PARTY_DATES.map((date) => {
-          const forecast = FORECASTS[hashIndex(date, FORECASTS.length)];
+          const forecast = FORECASTS[Math.floor(Math.random() * FORECASTS.length)];
           return (
             <div key={date} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               <span style={{ fontSize: '1.3rem', lineHeight: 1 }}>{forecast.icon}</span>

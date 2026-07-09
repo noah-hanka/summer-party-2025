@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { supabase } from '../lib/supabase';
-import type { StickyNote } from '../lib/supabase';
 import { playPop } from '../lib/sounds';
+import type { StickyNote } from '../lib/supabase';
+import { supabase } from '../lib/supabase';
 
 const COLORS = ['#FFE066', '#FFB6C1', '#B4E7CE', '#AEE3F5', '#FFD1A9', '#D9C4F0'];
 
@@ -67,7 +67,7 @@ export default function StickyBoard({ name }: Props) {
         Pin Board 📌
       </h2>
       <p style={{ margin: '0 0 18px', fontSize: '0.85rem', color: '#9ca3af' }}>
-        Leave a note for the group. Anyone can read it, only you can un-pin yours.
+        Leave a note about whatever you want
       </p>
 
       {name ? (
