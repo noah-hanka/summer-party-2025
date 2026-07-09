@@ -26,6 +26,7 @@ function parseDates(raw: Response['dates'] | undefined): DateStatuses {
 export default function RsvpForm({ name, existing, onSaved }: Props) {
   const [dateStatuses, setDateStatuses] = useState<DateStatuses>(parseDates(existing?.dates));
   const [bringing, setBringing] = useState(existing?.bringing ?? '');
+  const [plusOne, setPlusOne] = useState(existing?.plus_one ?? '');
   const [note, setNote] = useState(existing?.note ?? '');
   const [saving, setSaving] = useState(false);
   const [savedAt, setSavedAt] = useState<string | null>(
@@ -36,6 +37,7 @@ export default function RsvpForm({ name, existing, onSaved }: Props) {
   useEffect(() => {
     setDateStatuses(parseDates(existing?.dates));
     setBringing(existing?.bringing ?? '');
+    setPlusOne(existing?.plus_one ?? '');
     setNote(existing?.note ?? '');
     setSavedAt(existing ? new Date(existing.updated_at).toLocaleTimeString() : null);
     setError(null);
@@ -47,7 +49,7 @@ export default function RsvpForm({ name, existing, onSaved }: Props) {
     setSaving(true);
     setError(null);
     const { error: err } = await supabase.from('responses').upsert(
-      { name, dates: dateStatuses, bringing: bringing || null, note: note || null, updated_at: new Date().toISOString() },
+      { name, dates: dateStatuses, bringing: bringing || null, plus_one: plusOne || null, note: note || null, updated_at: new Date().toISOString() },
       { onConflict: 'name' }
     );
     setSaving(false);
@@ -133,6 +135,22 @@ export default function RsvpForm({ name, existing, onSaved }: Props) {
           value={bringing}
           onChange={(e) => setBringing(e.target.value)}
           placeholder="e.g. pasta salad, sunscreen, speaker..."
+          style={inputStyle}
+          onFocus={(e) => ((e.target as HTMLInputElement).style.borderColor = 'var(--coral)')}
+          onBlur={(e) => ((e.target as HTMLInputElement).style.borderColor = '#e8e0d0')}
+        />
+      </div>
+
+      {/* Plus one */}
+      <div>
+        <label style={{ display: 'block', fontWeight: 700, marginBottom: 8, fontSize: '1.1rem' }}>
+          Bringing a +1? 💑
+        </label>
+        <input
+          type="text"
+          value={plusOne}
+          onChange={(e) => setPlusOne(e.target.value)}
+          placeholder="Their name (leave blank if flying solo)"
           style={inputStyle}
           onFocus={(e) => ((e.target as HTMLInputElement).style.borderColor = 'var(--coral)')}
           onBlur={(e) => ((e.target as HTMLInputElement).style.borderColor = '#e8e0d0')}

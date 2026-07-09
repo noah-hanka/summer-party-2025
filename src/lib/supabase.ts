@@ -12,6 +12,7 @@ export interface Response {
   name: string;
   dates: Record<string, DateStatus> | null;
   bringing: string | null;
+  plus_one: string | null;
   note: string | null;
   updated_at: string;
 }

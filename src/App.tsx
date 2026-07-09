@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import BeachScene from './components/BeachScene';
+import BeachHero from './components/BeachHero';
 import NamePicker from './components/NamePicker';
 import PartyOverview from './components/PartyOverview';
 import RsvpForm from './components/RsvpForm';
@@ -42,7 +42,7 @@ export default function App() {
   }, [selectedName, refreshKey]);
 
   if (screen === 'beach') {
-    return <BeachScene onEnter={() => setScreen('main')} />;
+    return <BeachHero onEnter={() => setScreen('main')} />;
   }
 
   return (
@@ -100,12 +100,14 @@ export default function App() {
               <div style={{ fontWeight: 600, fontSize: '0.95rem', color: 'var(--navy)' }}>Starts at 2:00 PM</div>
             </div>
           </div>
-          <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12, flex: '1 1 160px' }}>
-            <span style={{ fontSize: '1.5rem', lineHeight: 1 }}>📅</span>
+          <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12, flex: '1 1 220px' }}>
+            <span style={{ fontSize: '1.5rem', lineHeight: 1 }}>🎉</span>
             <div>
-              <div style={{ fontWeight: 700, fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--teal)', marginBottom: 4 }}>Candidate Dates</div>
+              <div style={{ fontWeight: 700, fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--teal)', marginBottom: 4 }}>What to expect</div>
               <div style={{ fontWeight: 600, fontSize: '0.95rem', color: 'var(--navy)', lineHeight: 1.6 }}>
-                July 18 · Aug 1 · Aug 8
+                Swimming 🏊 · Burgers &amp; dogs 🍔 · Drinking 🍻 · Degeneracy 😈 · and more
+                <br />
+                <span style={{ fontWeight: 700 }}>BYOB</span>
               </div>
             </div>
           </div>

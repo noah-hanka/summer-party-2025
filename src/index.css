@@ -43,3 +43,131 @@ body {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+/* Beach hero */
+
+.beach-hero {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.beach-sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #2d8fc4 0%,
+    #6fc6e8 35%,
+    #bfe8e2 58%,
+    #fce7b8 78%,
+    var(--sand) 100%
+  );
+}
+
+.sun {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle at 35% 35%, #fff9e0, #ffd873 55%, #ffb84d 100%);
+  box-shadow: 0 0 40px 8px rgba(255, 216, 115, 0.55);
+}
+
+.sun-glow {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  width: 260px;
+  height: 260px;
+  transform: translate(-50%, -46%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 216, 115, 0.35) 0%, rgba(255, 216, 115, 0) 70%);
+  animation: sunPulse 6s ease-in-out infinite;
+}
+
+@keyframes sunPulse {
+  0%, 100% { opacity: 0.8; transform: translate(-50%, -46%) scale(1); }
+  50% { opacity: 1; transform: translate(-50%, -46%) scale(1.08); }
+}
+
+.cloud {
+  position: absolute;
+  left: -20%;
+  animation-name: cloudDrift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.cloud-puff {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  filter: blur(1px);
+}
+
+@keyframes cloudDrift {
+  from { transform: translateX(0); }
+  to { transform: translateX(140vw); }
+}
+
+.wave-track {
+  animation-name: waveScroll;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.wave-track-reverse {
+  animation-direction: reverse;
+}
+
+@keyframes waveScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.beach-sand {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14%;
+  background: linear-gradient(180deg, #ffe8b0 0%, var(--sand) 100%);
+}
+
+.palm-sway {
+  animation: palmSway 5s ease-in-out infinite;
+}
+
+@keyframes palmSway {
+  0%, 100% { rotate: 0deg; }
+  50% { rotate: 1.4deg; }
+}
+
+.beach-hero-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.beach-hero-title {
+  text-align: center;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sun-glow,
+  .cloud,
+  .wave-track,
+  .palm-sway {
+    animation: none !important;
+  }
+}

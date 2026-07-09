@@ -27,7 +27,7 @@ export default function PartyOverview() {
     return () => { supabase.removeChannel(channel); };
   }, []);
 
-  const bringing = responses.filter((r) => r.bringing);
+  const bringing = responses.filter((r) => r.bringing || r.plus_one);
   const withNotes = responses.filter((r) => r.note);
 
   const cardStyle: React.CSSProperties = {
@@ -100,7 +100,11 @@ export default function PartyOverview() {
                 <span style={{ fontWeight: 700, color: 'var(--coral)', minWidth: 90, fontSize: '0.9rem', paddingTop: 1 }}>
                   {r.name}
                 </span>
-                <span style={{ fontSize: '0.9rem', color: 'var(--navy)' }}>{r.bringing}</span>
+                <span style={{ fontSize: '0.9rem', color: 'var(--navy)' }}>
+                  {r.bringing}
+                  {r.bringing && r.plus_one && ' · '}
+                  {r.plus_one && `+1: ${r.plus_one}`}
+                </span>
               </div>
             ))}
           </div>
