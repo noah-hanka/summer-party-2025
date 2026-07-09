@@ -5,10 +5,12 @@ const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string;
 
 export const supabase = createClient(url, key);
 
+export type DateStatus = 'yes' | 'maybe' | 'no';
+
 export interface Response {
   id: string;
   name: string;
-  dates: string[];
+  dates: Record<string, DateStatus> | null;
   bringing: string | null;
   note: string | null;
   updated_at: string;

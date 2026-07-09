@@ -3,14 +3,28 @@ import { supabase } from '../lib/supabase';
 import type { Response } from '../lib/supabase';
 import { PARTY_DATES } from '../config';
 
+type DateStatus = 'yes' | 'maybe' | 'no';
+type DateStatuses = Record<string, DateStatus>;
+
 interface Props {
   name: string;
   existing: Response | null;
   onSaved: () => void;
 }
 
+const STATUS_OPTIONS: { value: DateStatus; label: string; emoji: string; color: string; bg: string; shadow: string }[] = [
+  { value: 'yes',   label: 'Yes',   emoji: '✓', color: '#fff', bg: '#2d9e6b', shadow: 'rgba(45,158,107,0.35)' },
+  { value: 'maybe', label: 'Maybe', emoji: '~', color: '#fff', bg: '#e0960a', shadow: 'rgba(224,150,10,0.35)'  },
+  { value: 'no',    label: 'No',    emoji: '✕', color: '#fff', bg: '#d94f4f', shadow: 'rgba(217,79,79,0.35)'   },
+];
+
+function parseDates(raw: Response['dates'] | undefined): DateStatuses {
+  if (!raw || Array.isArray(raw)) return {};
+  return raw as DateStatuses;
+}
+
 export default function RsvpForm({ name, existing, onSaved }: Props) {
-  const [dates, setDates] = useState<string[]>(existing?.dates ?? []);
+  const [dateStatuses, setDateStatuses] = useState<DateStatuses>(parseDates(existing?.dates));
   const [bringing, setBringing] = useState(existing?.bringing ?? '');
   const [note, setNote] = useState(existing?.note ?? '');
   const [saving, setSaving] = useState(false);
@@ -19,26 +33,21 @@ export default function RsvpForm({ name, existing, onSaved }: Props) {
   );
   const [error, setError] = useState<string | null>(null);
 
-  // sync when existing changes (different name selected)
   useEffect(() => {
-    setDates(existing?.dates ?? []);
+    setDateStatuses(parseDates(existing?.dates));
     setBringing(existing?.bringing ?? '');
     setNote(existing?.note ?? '');
     setSavedAt(existing ? new Date(existing.updated_at).toLocaleTimeString() : null);
     setError(null);
   }, [existing, name]);
 
-  function toggleDate(d: string) {
-    setDates((prev) =>
-      prev.includes(d) ? prev.filter((x) => x !== d) : [...prev, d]
-    );
-  }
+  const allAnswered = PARTY_DATES.every((d) => dateStatuses[d]);
 
   async function save() {
     setSaving(true);
     setError(null);
     const { error: err } = await supabase.from('responses').upsert(
-      { name, dates, bringing: bringing || null, note: note || null, updated_at: new Date().toISOString() },
+      { name, dates: dateStatuses, bringing: bringing || null, note: note || null, updated_at: new Date().toISOString() },
       { onConflict: 'name' }
     );
     setSaving(false);
@@ -46,6 +55,7 @@ export default function RsvpForm({ name, existing, onSaved }: Props) {
       setError(err.message);
     } else {
       setSavedAt(new Date().toLocaleTimeString());
+      localStorage.setItem('summer-party-2025-name', name);
       onSaved();
     }
   }
@@ -67,31 +77,47 @@ export default function RsvpForm({ name, existing, onSaved }: Props) {
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
       {/* Date availability */}
       <div>
-        <h3 style={{ margin: '0 0 12px', fontSize: '1.1rem', fontWeight: 700 }}>
+        <h3 style={{ margin: '0 0 4px', fontSize: '1.1rem', fontWeight: 700 }}>
           Which dates work for you? 📅
         </h3>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-          {PARTY_DATES.map((d) => {
-            const checked = dates.includes(d);
+        <p style={{ margin: '0 0 14px', fontSize: '0.82rem', color: '#9ca3af' }}>
+          Required for all dates before saving.
+        </p>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          {PARTY_DATES.map((date) => {
+            const current = dateStatuses[date];
             return (
-              <button
-                key={d}
-                onClick={() => toggleDate(d)}
-                style={{
-                  padding: '10px 20px',
-                  borderRadius: 10,
-                  border: `2px solid ${checked ? 'var(--teal)' : '#e8e0d0'}`,
-                  background: checked ? 'var(--teal)' : '#fff',
-                  color: checked ? '#fff' : 'var(--navy)',
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                  fontSize: '0.95rem',
-                  transition: 'all 0.15s',
-                  boxShadow: checked ? '0 2px 12px rgba(78,205,196,0.35)' : 'none',
-                }}
-              >
-                {checked ? '✓ ' : ''}{d}
-              </button>
+              <div key={date} style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+                <span style={{ fontWeight: 700, minWidth: 84, fontSize: '0.9rem', color: 'var(--navy)' }}>
+                  {date}
+                </span>
+                <div style={{ display: 'flex', gap: 6 }}>
+                  {STATUS_OPTIONS.map(({ value, label, emoji, color, bg, shadow }) => {
+                    const active = current === value;
+                    return (
+                      <button
+                        key={value}
+                        onClick={() => setDateStatuses((prev) => ({ ...prev, [date]: value }))}
+                        style={{
+                          padding: '7px 16px',
+                          borderRadius: 8,
+                          border: `2px solid ${active ? bg : '#e8e0d0'}`,
+                          background: active ? bg : '#fff',
+                          color: active ? color : '#9ca3af',
+                          fontWeight: 700,
+                          fontSize: '0.85rem',
+                          cursor: 'pointer',
+                          transition: 'all 0.15s',
+                          boxShadow: active ? `0 2px 10px ${shadow}` : 'none',
+                          letterSpacing: '0.02em',
+                        }}
+                      >
+                        {active ? `${emoji} ` : ''}{label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
             );
           })}
         </div>
@@ -135,26 +161,32 @@ export default function RsvpForm({ name, existing, onSaved }: Props) {
         </p>
       )}
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
         <button
           onClick={save}
-          disabled={saving}
+          disabled={saving || !allAnswered}
+          title={!allAnswered ? 'Answer all three dates first' : undefined}
           style={{
             padding: '12px 32px',
             borderRadius: 50,
             border: 'none',
-            background: saving ? '#ccc' : 'var(--coral)',
+            background: saving || !allAnswered ? '#ccc' : 'var(--coral)',
             color: '#fff',
             fontWeight: 700,
             fontSize: '1rem',
-            cursor: saving ? 'not-allowed' : 'pointer',
-            boxShadow: '0 2px 16px rgba(255,107,107,0.4)',
+            cursor: saving || !allAnswered ? 'not-allowed' : 'pointer',
+            boxShadow: allAnswered && !saving ? '0 2px 16px rgba(255,107,107,0.4)' : 'none',
             transition: 'all 0.15s',
           }}
         >
           {saving ? 'Saving…' : savedAt ? 'Update ✓' : 'Save RSVP 🎉'}
         </button>
-        {savedAt && (
+        {!allAnswered && (
+          <span style={{ fontSize: '0.82rem', color: '#9ca3af' }}>
+            Answer all dates to save
+          </span>
+        )}
+        {savedAt && allAnswered && (
           <span style={{ fontSize: '0.85rem', color: '#6b7280' }}>
             Last saved at {savedAt}
           </span>
