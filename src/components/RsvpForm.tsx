@@ -29,6 +29,7 @@ export default function RsvpForm({ name, existing, onSaved }: Props) {
   const [plusOne, setPlusOne] = useState(existing?.plus_one ?? '');
   const [note, setNote] = useState(existing?.note ?? '');
   const [saving, setSaving] = useState(false);
+  const [rescinding, setRescinding] = useState(false);
   const [savedAt, setSavedAt] = useState<string | null>(
     existing ? new Date(existing.updated_at).toLocaleTimeString() : null
   );
@@ -58,6 +59,19 @@ export default function RsvpForm({ name, existing, onSaved }: Props) {
     } else {
       setSavedAt(new Date().toLocaleTimeString());
       localStorage.setItem('summer-party-2025-name', name);
+      onSaved();
+    }
+  }
+
+  async function rescind() {
+    if (!window.confirm("Rescind your RSVP? This deletes everything you've entered.")) return;
+    setRescinding(true);
+    setError(null);
+    const { error: err } = await supabase.from('responses').delete().eq('name', name);
+    setRescinding(false);
+    if (err) {
+      setError(err.message);
+    } else {
       onSaved();
     }
   }
@@ -199,6 +213,26 @@ export default function RsvpForm({ name, existing, onSaved }: Props) {
         >
           {saving ? 'Saving…' : savedAt ? 'Update ✓' : 'Save RSVP 🎉'}
         </button>
+        {existing && (
+          <button
+            onClick={rescind}
+            disabled={rescinding}
+            style={{
+              padding: '12px 24px',
+              borderRadius: 50,
+              border: '2px solid #d94f4f',
+              background: '#fff',
+              color: '#d94f4f',
+              fontWeight: 700,
+              fontSize: '0.9rem',
+              cursor: rescinding ? 'not-allowed' : 'pointer',
+              opacity: rescinding ? 0.6 : 1,
+              transition: 'all 0.15s',
+            }}
+          >
+            {rescinding ? 'Rescinding…' : 'Rescind RSVP'}
+          </button>
+        )}
         {!allAnswered && (
           <span style={{ fontSize: '0.82rem', color: '#9ca3af' }}>
             Answer all dates to save
