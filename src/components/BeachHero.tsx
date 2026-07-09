@@ -137,7 +137,7 @@ export default function BeachHero({ onEnter }: BeachHeroProps) {
               fontWeight: 500,
             }}
           >
-            2025 ☀️
+            2026 ☀️
           </p>
         </div>
 

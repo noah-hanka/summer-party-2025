@@ -58,7 +58,7 @@ export default function App() {
       >
         <div style={{ fontSize: '2rem', marginBottom: 6 }}>🌊☀️🏖️</div>
         <h1 style={{ margin: 0, fontWeight: 900, fontSize: 'clamp(1.6rem, 5vw, 2.4rem)', letterSpacing: '-0.5px' }}>
-          Summer Party 2025
+          Summer Party 2026
         </h1>
         <p style={{ margin: '6px 0 0', opacity: 0.85, fontSize: '0.95rem' }}>
           Fill in the form, don't be gay · share what you're bringing
