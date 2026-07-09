@@ -21,4 +21,5 @@ export const GUESTS = [
   'John Huang',
   'Coby Cassells',
   'Cirius Jazz Boykin',
+  'Noah Hanka'
 ];
