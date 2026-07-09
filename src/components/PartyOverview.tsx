@@ -1,31 +1,8 @@
-import { useEffect, useState } from 'react';
-import { supabase } from '../lib/supabase';
-import type { Response } from '../lib/supabase';
+import { useResponses } from '../lib/useResponses';
 import { PARTY_DATES } from '../config';
 
 export default function PartyOverview() {
-  const [responses, setResponses] = useState<Response[]>([]);
-
-  useEffect(() => {
-    supabase
-      .from('responses')
-      .select('*')
-      .order('updated_at', { ascending: true })
-      .then(({ data }) => { if (data) setResponses(data as Response[]); });
-
-    const channel = supabase
-      .channel('responses-live')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'responses' }, () => {
-        supabase
-          .from('responses')
-          .select('*')
-          .order('updated_at', { ascending: true })
-          .then(({ data }) => { if (data) setResponses(data as Response[]); });
-      })
-      .subscribe();
-
-    return () => { supabase.removeChannel(channel); };
-  }, []);
+  const responses = useResponses();
 
   const bringing = responses.filter((r) => r.bringing || r.plus_one);
   const withNotes = responses.filter((r) => r.note);
@@ -135,18 +112,22 @@ export default function PartyOverview() {
         {responses.length === 0 ? (
           <p style={{ color: '#9ca3af', fontSize: '0.9rem' }}>Waiting for responses…</p>
         ) : (() => {
-          const counts = PARTY_DATES.map((date) => ({
-            date,
-            yes:   responses.filter((r) => r.dates?.[date] === 'yes').length,
-            maybe: responses.filter((r) => r.dates?.[date] === 'maybe').length,
-          }));
+          const counts = PARTY_DATES.map((date) => {
+            const answered = responses.filter((r) => r.dates?.[date] != null).length;
+            return {
+              date,
+              yes:   responses.filter((r) => r.dates?.[date] === 'yes').length,
+              maybe: responses.filter((r) => r.dates?.[date] === 'maybe').length,
+              answered,
+            };
+          });
           const maxYes = Math.max(...counts.map((c) => c.yes));
 
           return (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-              {counts.map(({ date, yes, maybe }) => {
-                const yesPct   = (yes   / responses.length) * 100;
-                const maybePct = (maybe / responses.length) * 100;
+              {counts.map(({ date, yes, maybe, answered }) => {
+                const yesPct   = answered > 0 ? (yes   / answered) * 100 : 0;
+                const maybePct = answered > 0 ? (maybe / answered) * 100 : 0;
                 const isTop    = yes === maxYes && yes > 0;
                 return (
                   <div key={date}>

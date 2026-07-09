@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { playWaveCrash } from '../lib/sounds';
 
 function Cloud({ top, scale, duration, delay }: { top: string; scale: number; duration: number; delay: number }) {
   return (
@@ -144,7 +145,10 @@ export default function BeachHero({ onEnter }: BeachHeroProps) {
         {showButton && (
           <button
             className="fade-in"
-            onClick={onEnter}
+            onClick={() => {
+              playWaveCrash();
+              onEnter();
+            }}
             style={{
               marginTop: 40,
               padding: '14px 36px',

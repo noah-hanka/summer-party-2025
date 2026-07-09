@@ -163,11 +163,30 @@ body {
   text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
 }
 
+.sunburst-rays {
+  width: 60px;
+  height: 60px;
+  margin-top: -30vh;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 216, 115, 0.85) 0deg 14deg,
+    rgba(255, 216, 115, 0) 14deg 28deg
+  );
+  animation: sunburstPop 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes sunburstPop {
+  from { transform: scale(0.2) rotate(0deg); opacity: 0.9; }
+  to { transform: scale(9) rotate(35deg); opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sun-glow,
   .cloud,
   .wave-track,
-  .palm-sway {
+  .palm-sway,
+  .sunburst-rays {
     animation: none !important;
   }
 }

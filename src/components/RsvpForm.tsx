@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { supabase } from '../lib/supabase';
 import type { Response } from '../lib/supabase';
 import { PARTY_DATES } from '../config';
+import { playAirHorn } from '../lib/sounds';
 
 type DateStatus = 'yes' | 'maybe' | 'no';
 type DateStatuses = Record<string, DateStatus>;
@@ -10,6 +11,7 @@ interface Props {
   name: string;
   existing: Response | null;
   onSaved: () => void;
+  onCelebrate?: () => void;
 }
 
 const STATUS_OPTIONS: { value: DateStatus; label: string; emoji: string; color: string; bg: string; shadow: string }[] = [
@@ -23,7 +25,7 @@ function parseDates(raw: Response['dates'] | undefined): DateStatuses {
   return raw as DateStatuses;
 }
 
-export default function RsvpForm({ name, existing, onSaved }: Props) {
+export default function RsvpForm({ name, existing, onSaved, onCelebrate }: Props) {
   const [dateStatuses, setDateStatuses] = useState<DateStatuses>(parseDates(existing?.dates));
   const [bringing, setBringing] = useState(existing?.bringing ?? '');
   const [plusOne, setPlusOne] = useState(existing?.plus_one ?? '');
@@ -59,6 +61,8 @@ export default function RsvpForm({ name, existing, onSaved }: Props) {
     } else {
       setSavedAt(new Date().toLocaleTimeString());
       localStorage.setItem('summer-party-2025-name', name);
+      playAirHorn();
+      onCelebrate?.();
       onSaved();
     }
   }
@@ -141,14 +145,17 @@ export default function RsvpForm({ name, existing, onSaved }: Props) {
 
       {/* What are you bringing */}
       <div>
-        <label style={{ display: 'block', fontWeight: 700, marginBottom: 8, fontSize: '1.1rem' }}>
-          What are you bringing? 🍉
+        <label style={{ display: 'block', fontWeight: 700, marginBottom: 4, fontSize: '1.1rem' }}>
+          Are you bringing anything? 🍉
         </label>
+        <p style={{ margin: '0 0 8px', fontSize: '0.82rem', color: '#9ca3af' }}>
+          Totally optional — no pressure, just a heads up if you feel like it.
+        </p>
         <input
           type="text"
           value={bringing}
           onChange={(e) => setBringing(e.target.value)}
-          placeholder="e.g. pasta salad, sunscreen, speaker..."
+          placeholder="e.g. pasta salad, sunscreen, speaker... or leave blank"
           style={inputStyle}
           onFocus={(e) => ((e.target as HTMLInputElement).style.borderColor = 'var(--coral)')}
           onBlur={(e) => ((e.target as HTMLInputElement).style.borderColor = '#e8e0d0')}

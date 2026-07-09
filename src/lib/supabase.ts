@@ -16,3 +16,12 @@ export interface Response {
   note: string | null;
   updated_at: string;
 }
+
+export interface StickyNote {
+  id: string;
+  author: string;
+  text: string;
+  color: string;
+  rotation: number;
+  created_at: string;
+}

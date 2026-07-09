@@ -3,6 +3,12 @@ import BeachHero from './components/BeachHero';
 import NamePicker from './components/NamePicker';
 import PartyOverview from './components/PartyOverview';
 import RsvpForm from './components/RsvpForm';
+import Confetti from './components/Confetti';
+import SoundToggle from './components/SoundToggle';
+import WeatherWidget from './components/WeatherWidget';
+import HypeMeter from './components/HypeMeter';
+import RoastCountdown from './components/RoastCountdown';
+import StickyBoard from './components/StickyBoard';
 import type { Response } from './lib/supabase';
 import { supabase } from './lib/supabase';
 
@@ -15,6 +21,7 @@ export default function App() {
   const [existing, setExisting] = useState<Response | null>(null);
   const [loadingExisting, setLoadingExisting] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
+  const [celebrate, setCelebrate] = useState(0);
 
   useEffect(() => {
     const saved = localStorage.getItem('summer-party-2025-name');
@@ -47,15 +54,19 @@ export default function App() {
 
   return (
     <div className="wave-transition" style={{ minHeight: '100vh', background: 'var(--sand)' }}>
+      <Confetti trigger={celebrate} />
+
       {/* Header */}
       <div
         style={{
+          position: 'relative',
           background: 'linear-gradient(135deg, var(--ocean-deep), var(--ocean-light))',
           padding: '28px 24px',
           textAlign: 'center',
           color: '#fff',
         }}
       >
+        <SoundToggle />
         <div style={{ fontSize: '2rem', marginBottom: 6 }}>🌊☀️🏖️</div>
         <h1 style={{ margin: 0, fontWeight: 900, fontSize: 'clamp(1.6rem, 5vw, 2.4rem)', letterSpacing: '-0.5px' }}>
           Summer Party 2026
@@ -63,6 +74,13 @@ export default function App() {
         <p style={{ margin: '6px 0 0', opacity: 0.85, fontSize: '0.95rem' }}>
           Fill in the form, don't be gay · share what you're bringing
         </p>
+      </div>
+
+      {/* Vibe check */}
+      <div style={{ maxWidth: 760, margin: '24px auto 0', padding: '0 20px', display: 'flex', flexWrap: 'wrap', gap: 20 }}>
+        <WeatherWidget />
+        <HypeMeter />
+        <RoastCountdown />
       </div>
 
       {/* Info section */}
@@ -176,10 +194,14 @@ export default function App() {
                 name={selectedName}
                 existing={existing}
                 onSaved={() => setRefreshKey((k) => k + 1)}
+                onCelebrate={() => setCelebrate((c) => c + 1)}
               />
             )}
           </div>
         )}
+
+        {/* Pin board */}
+        <StickyBoard name={selectedName} />
 
         {/* Party overview */}
         <PartyOverview />
