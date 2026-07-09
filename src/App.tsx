@@ -14,8 +14,12 @@ import { supabase } from './lib/supabase';
 
 type Screen = 'beach' | 'main';
 
+const ENTERED_KEY = 'summer-party-2025-entered';
+
 export default function App() {
-  const [screen, setScreen] = useState<Screen>('beach');
+  const [screen, setScreen] = useState<Screen>(
+    () => (localStorage.getItem(ENTERED_KEY) ? 'main' : 'beach')
+  );
   const [selectedName, setSelectedName] = useState<string | null>(null);
   const [rememberedName, setRememberedName] = useState<string | null>(null);
   const [existing, setExisting] = useState<Response | null>(null);
@@ -49,7 +53,14 @@ export default function App() {
   }, [selectedName, refreshKey]);
 
   if (screen === 'beach') {
-    return <BeachHero onEnter={() => setScreen('main')} />;
+    return (
+      <BeachHero
+        onEnter={() => {
+          localStorage.setItem(ENTERED_KEY, '1');
+          setScreen('main');
+        }}
+      />
+    );
   }
 
   return (
