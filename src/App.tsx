@@ -145,9 +145,6 @@ export default function App() {
       </div>
 
       <div style={{ maxWidth: 760, margin: '0 auto', padding: '24px 20px' }}>
-        {/* Erik corner */}
-        <ErikCorner name={selectedName} />
-
         {/* Name picker */}
         <div
           style={{
@@ -224,6 +221,9 @@ export default function App() {
             <PartyOverview />
           </>
         )}
+
+        {/* Erik corner */}
+        {selectedName && <ErikCorner name={selectedName} />}
       </div>
 
       {/* Footer */}
