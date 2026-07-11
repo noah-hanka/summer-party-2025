@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import BeachHero from './components/BeachHero';
 import Confetti from './components/Confetti';
+import ErikCorner from './components/ErikCorner';
 import HypeMeter from './components/HypeMeter';
 import NamePicker from './components/NamePicker';
 import PartyOverview from './components/PartyOverview';
@@ -144,6 +145,9 @@ export default function App() {
       </div>
 
       <div style={{ maxWidth: 760, margin: '0 auto', padding: '24px 20px' }}>
+        {/* Erik corner */}
+        <ErikCorner name={selectedName} />
+
         {/* Name picker */}
         <div
           style={{

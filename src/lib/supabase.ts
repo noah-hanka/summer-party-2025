@@ -25,3 +25,9 @@ export interface StickyNote {
   rotation: number;
   created_at: string;
 }
+
+export interface ErikThank {
+  id: string;
+  name: string;
+  thanked_at: string;
+}
